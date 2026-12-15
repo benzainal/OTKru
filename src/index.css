@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary-fixed-dim: #adc6ff;
+  --color-on-tertiary-fixed: #311400;
+  --color-on-secondary-fixed: #002109;
+  --color-surface-container-high: #222a3d;
+  --color-outline: #8c909f;
+  --color-on-tertiary-fixed-variant: #723600;
+  --color-inverse-on-surface: #283044;
+  --color-on-error: #690005;
+  --color-secondary-fixed: #6bff8f;
+  --color-tertiary: #ffb786;
+  --color-surface-variant: #2d3449;
+  --color-tertiary-fixed-dim: #ffb786;
+  --color-on-primary-fixed: #001a42;
+  --color-on-surface: #dae2fd;
+  --color-on-tertiary: #502400;
+  --color-on-primary-fixed-variant: #004395;
+  --color-on-error-container: #ffdad6;
+  --color-on-surface-variant: #c2c6d6;
+  --color-on-secondary: #003915;
+  --color-surface-dim: #0b1326;
+  --color-error-container: #93000a;
+  --color-on-secondary-container: #004119;
+  --color-surface-container-lowest: #060e20;
+  --color-surface-tint: #adc6ff;
+  --color-outline-variant: #424754;
+  --color-error: #ffb4ab;
+  --color-primary-container: #4d8eff;
+  --color-primary: #adc6ff;
+  --color-surface-container-low: #131b2e;
+  --color-primary-fixed: #d8e2ff;
+  --color-secondary-fixed-dim: #4ae176;
+  --color-secondary: #4ae176;
+  --color-surface-container-highest: #2d3449;
+  --color-background: #0b1326;
+  --color-secondary-container: #00b954;
+  --color-tertiary-fixed: #ffdcc6;
+  --color-surface-bright: #31394d;
+  --color-on-primary-container: #00285d;
+  --color-on-primary: #002e6a;
+  --color-surface: #0b1326;
+  --color-inverse-surface: #dae2fd;
+  --color-on-background: #dae2fd;
+  --color-inverse-primary: #005ac2;
+  --color-on-secondary-fixed-variant: #005321;
+  --color-surface-container: #171f33;
+  --color-tertiary-container: #df7412;
+  --color-on-tertiary-container: #461f00;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #0b1326;
+    color: #dae2fd;
+    min-height: 100dvh;
+  }
+
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(0.1) saturate(2) hue-rotate(190deg);
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}

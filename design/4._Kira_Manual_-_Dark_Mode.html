@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kira Manual - OTKru</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed-dim": "#adc6ff",
+            "on-tertiary-fixed": "#311400",
+            "on-secondary-fixed": "#002109",
+            "surface-container-high": "#222a3d",
+            "outline": "#8c909f",
+            "on-tertiary-fixed-variant": "#723600",
+            "inverse-on-surface": "#283044",
+            "on-error": "#690005",
+            "secondary-fixed": "#6bff8f",
+            "tertiary": "#ffb786",
+            "surface-variant": "#2d3449",
+            "tertiary-fixed-dim": "#ffb786",
+            "on-primary-fixed": "#001a42",
+            "on-surface": "#dae2fd",
+            "on-tertiary": "#502400",
+            "on-primary-fixed-variant": "#004395",
+            "on-error-container": "#ffdad6",
+            "on-surface-variant": "#c2c6d6",
+            "on-secondary": "#003915",
+            "surface-dim": "#0b1326",
+            "error-container": "#93000a",
+            "on-secondary-container": "#004119",
+            "surface-container-lowest": "#060e20",
+            "surface-tint": "#adc6ff",
+            "outline-variant": "#424754",
+            "error": "#ffb4ab",
+            "primary-container": "#4d8eff",
+            "primary": "#adc6ff",
+            "surface-container-low": "#131b2e",
+            "primary-fixed": "#d8e2ff",
+            "secondary-fixed-dim": "#4ae176",
+            "secondary": "#4ae176",
+            "surface-container-highest": "#2d3449",
+            "background": "#0b1326",
+            "secondary-container": "#00b954",
+            "tertiary-fixed": "#ffdcc6",
+            "surface-bright": "#31394d",
+            "on-primary-container": "#00285d",
+            "on-primary": "#002e6a",
+            "surface": "#0b1326",
+            "inverse-surface": "#dae2fd",
+            "on-background": "#dae2fd",
+            "inverse-primary": "#005ac2",
+            "on-secondary-fixed-variant": "#005321",
+            "surface-container": "#171f33",
+            "tertiary-container": "#df7412",
+            "on-tertiary-container": "#461f00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low border-b border-outline-variant shadow-sm">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-2xl mx-auto">
+<button aria-label="Kembali" class="w-11 h-11 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">
+        Kira Manual
+      </h1>
+<button aria-label="Tetapan" class="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-margin pt-space-lg pb-32">
+<form class="space-y-space-lg" id="manual-calc-form">
+<!-- Nama Event -->
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-space-sm" for="event-name">
+          Nama Event
+        </label>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="event-name" placeholder="Masukkan nama event" type="text" value="Konsert Akhir Tahun KLCC"/>
+</div>
+</div>
+<!-- Masa Mula & Tamat -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md space-y-space-md">
+<!-- Tarikh & Masa Mula -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-space-xs" for="start-time">
+            Tarikh &amp; Masa Mula
+          </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none text-[20px]">schedule</span>
+<input class="w-full h-12 pl-11 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md font-medium text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="start-time" type="text" value="14 Dis 2026, 2:00 PTG"/>
+</div>
+</div>
+<!-- Tarikh & Masa Tamat -->
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="end-time">
+              Tarikh &amp; Masa Tamat
+            </label>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none text-[20px]">event_available</span>
+<input class="w-full h-12 pl-11 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md font-medium text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="end-time" type="text" value="15 Dis 2026, 2:30 PGI"/>
+</div>
+<!-- Info Tag: Lajak Tengah Malam -->
+<div class="mt-space-sm inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-primary border border-primary/20">
+<span class="material-symbols-outlined text-[16px]">dark_mode</span>
+<span class="font-label-md text-label-md tabular-nums">Lajak Tengah Malam • 12.5 Jam</span>
+</div>
+</div>
+</div>
+<!-- Kadar Bayaran (Grid Kemas) -->
+<div>
+<h2 class="font-label-lg text-label-lg text-on-surface mb-space-sm">
+          Tetapan Kadar
+        </h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<!-- Bayaran Asas -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-space-xs" for="base-pay">
+              Bayaran Asas
+            </label>
+<input class="w-full h-12 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-headline-sm text-headline-sm text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="base-pay" type="text" value="RM 120"/>
+</div>
+<!-- Had Jam Biasa -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-space-xs" for="normal-hours">
+              Had Jam Biasa
+            </label>
+<input class="w-full h-12 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-headline-sm text-headline-sm text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="normal-hours" type="text" value="8 Jam"/>
+</div>
+<!-- Kadar OT -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-md">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-space-xs" for="ot-rate">
+              Kadar OT
+            </label>
+<input class="w-full h-12 px-3.5 bg-surface-container-lowest border border-outline-variant rounded-lg font-headline-sm text-headline-sm text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="ot-rate" type="text" value="RM 20/jam"/>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface-container-low border-t border-outline-variant px-margin py-space-md z-40" style="box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);">
+<div class="max-w-2xl mx-auto">
+<button class="w-full h-12 bg-primary-container hover:bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.99] transition-all duration-150" id="generate-slip-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Kira &amp; Jana Slip</span>
+</button>
+</div>
+</footer>
+<!-- Subtle Toast Feedback for Interactive Preview -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg font-label-md text-label-md shadow-md opacity-0 pointer-events-none transition-opacity duration-200 z-50 flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">check_circle</span>
+<span>Slip berjaya dijana: RM 210.00 (4.5 Jam OT)</span>
+</div>
+<script>
+    document.getElementById('generate-slip-btn').addEventListener('click', () => {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 3000);
+    });
+  </script>
+</body></html>

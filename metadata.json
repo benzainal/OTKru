@@ -1,0 +1,6 @@
+{
+  "name": "OTKru",
+  "description": "Aplikasi penjejak syif kerja acara, kiraan kerja lebih masa (OT), dan penjanaan slip tuntutan rasmi untuk kru acara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

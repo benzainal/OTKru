@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tetapan Event Baru - OTKru</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#adc6ff",
+          "on-tertiary-fixed": "#311400",
+          "on-secondary-fixed": "#002109",
+          "surface-container-high": "#222a3d",
+          "outline": "#8c909f",
+          "on-tertiary-fixed-variant": "#723600",
+          "inverse-on-surface": "#283044",
+          "on-error": "#690005",
+          "secondary-fixed": "#6bff8f",
+          "tertiary": "#ffb786",
+          "surface-variant": "#2d3449",
+          "tertiary-fixed-dim": "#ffb786",
+          "on-primary-fixed": "#001a42",
+          "on-surface": "#dae2fd",
+          "on-tertiary": "#502400",
+          "on-primary-fixed-variant": "#004395",
+          "on-error-container": "#ffdad6",
+          "on-surface-variant": "#c2c6d6",
+          "on-secondary": "#003915",
+          "surface-dim": "#0b1326",
+          "error-container": "#93000a",
+          "on-secondary-container": "#004119",
+          "surface-container-lowest": "#060e20",
+          "surface-tint": "#adc6ff",
+          "outline-variant": "#424754",
+          "error": "#ffb4ab",
+          "primary-container": "#4d8eff",
+          "primary": "#adc6ff",
+          "surface-container-low": "#131b2e",
+          "primary-fixed": "#d8e2ff",
+          "secondary-fixed-dim": "#4ae176",
+          "secondary": "#4ae176",
+          "surface-container-highest": "#2d3449",
+          "background": "#0b1326",
+          "secondary-container": "#00b954",
+          "tertiary-fixed": "#ffdcc6",
+          "surface-bright": "#31394d",
+          "on-primary-container": "#00285d",
+          "on-primary": "#002e6a",
+          "surface": "#0b1326",
+          "inverse-surface": "#dae2fd",
+          "on-background": "#dae2fd",
+          "inverse-primary": "#005ac2",
+          "on-secondary-fixed-variant": "#005321",
+          "surface-container": "#171f33",
+          "tertiary-container": "#df7412",
+          "on-tertiary-container": "#461f00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "gutter": "0.75rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2rem",
+          "margin": "1rem"
+        },
+        "fontFamily": {
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-md": ["Inter"],
+          "display-lg": ["Inter"],
+          "headline-lg": ["Inter"],
+          "label-md": ["Inter"],
+          "label-sm": ["Inter"],
+          "display-lg-mobile": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "headline-sm": ["Inter"]
+        },
+        "fontSize": {
+          "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+          "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+          "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+          "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+          "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+          "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+          "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest/95 backdrop-blur-sm border-b border-outline-variant/40">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-md mx-auto">
+<button aria-label="Kembali" class="flex items-center justify-center w-11 h-11 -ml-2 rounded-full text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Tetapan Event Baru</h1>
+<div class="w-11 h-11"></div>
+</div>
+</header>
+<!-- Main Form Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-6 pb-28">
+<form class="flex flex-col gap-5" id="event-setup-form">
+<!-- Nama Event -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="nama-event">
+          Nama Event
+        </label>
+<input class="w-full h-12 px-3.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface placeholder:text-outline focus:outline-none focus:border-2 focus:border-primary-container transition-colors" id="nama-event" placeholder="Contoh: Konsert Malam Merdeka" type="text" value="Majlis Makan Malam Korporat KL"/>
+</div>
+<!-- Bayaran Asas (RM) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="bayaran-asas">
+          Bayaran Asas (RM)
+        </label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-label-lg text-label-lg text-on-surface-variant select-none">RM</span>
+<input class="w-full h-12 pl-12 pr-3.5 bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-2 focus:border-primary-container transition-colors" id="bayaran-asas" inputmode="decimal" type="number" value="120"/>
+</div>
+</div>
+<!-- Had Jam Biasa -->
+<div class="flex flex-col gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">
+          Had Jam Biasa
+        </span>
+<div aria-label="Had Jam Biasa" class="grid grid-cols-3 gap-2.5" role="radiogroup">
+<button aria-checked="true" class="hour-chip h-12 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary-container border border-primary-container active:scale-95 transition-all duration-150" data-hours="8" role="radio" type="button">
+            8 Jam
+          </button>
+<button aria-checked="false" class="hour-chip h-12 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high active:scale-95 transition-all duration-150" data-hours="10" role="radio" type="button">
+            10 Jam
+          </button>
+<button aria-checked="false" class="hour-chip h-12 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high active:scale-95 transition-all duration-150" data-hours="12" role="radio" type="button">
+            12 Jam
+          </button>
+</div>
+</div>
+<!-- Kadar OT Sejam (RM) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="kadar-ot">
+          Kadar OT Sejam (RM)
+        </label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-label-lg text-label-lg text-on-surface-variant select-none">RM</span>
+<input class="w-full h-12 pl-12 pr-14 bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface tabular-nums focus:outline-none focus:border-2 focus:border-primary-container transition-colors" id="kadar-ot" inputmode="decimal" type="number" value="20"/>
+<span class="absolute right-3.5 font-body-sm text-body-sm text-on-surface-variant select-none">/ jam</span>
+</div>
+</div>
+<!-- Ringkasan Pantas Card -->
+<div class="mt-2 p-4 bg-surface-container rounded-xl border border-outline-variant flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-md text-label-md text-on-surface-variant">Anggaran Syif Biasa</span>
+<span class="font-body-sm text-body-sm text-outline" id="summary-hours">Had 8 Jam • OT RM20/jam</span>
+</div>
+<span class="font-headline-md text-headline-md text-primary tabular-nums" id="summary-base">RM 120</span>
+</div>
+</form>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest/95 backdrop-blur-sm border-t border-outline-variant/60 px-4 py-3 z-40">
+<div class="max-w-md mx-auto">
+<button class="w-full h-12 bg-primary-container hover:bg-primary text-on-primary-container font-label-lg text-label-lg rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-all duration-150" id="clock-in-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span>Clock-In Sekarang</span>
+</button>
+</div>
+</div>
+<!-- Minimal Toast Feedback -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-label-md text-label-md shadow-md whitespace-nowrap" id="toast">
+    Syif dimulakan!
+  </div>
+<script>
+    const hourChips = document.querySelectorAll('.hour-chip');
+    const bayaranInput = document.getElementById('bayaran-asas');
+    const otInput = document.getElementById('kadar-ot');
+    const summaryHours = document.getElementById('summary-hours');
+    const summaryBase = document.getElementById('summary-base');
+    const clockInBtn = document.getElementById('clock-in-btn');
+    const toast = document.getElementById('toast');
+
+    let selectedHours = '8';
+
+    function updateSummary() {
+      const baseVal = bayaranInput.value || '0';
+      const otVal = otInput.value || '0';
+      summaryBase.textContent = `RM ${baseVal}`;
+      summaryHours.textContent = `Had ${selectedHours} Jam • OT RM${otVal}/jam`;
+    }
+
+    hourChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        selectedHours = chip.dataset.hours;
+        hourChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+          c.classList.add('bg-surface-container-low', 'text-on-surface', 'border-outline-variant', 'hover:bg-surface-container-high');
+          c.setAttribute('aria-checked', 'false');
+        });
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface', 'border-outline-variant', 'hover:bg-surface-container-high');
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+        chip.setAttribute('aria-checked', 'true');
+        updateSummary();
+      });
+    });
+
+    bayaranInput.addEventListener('input', updateSummary);
+    otInput.addEventListener('input', updateSummary);
+
+    clockInBtn.addEventListener('click', () => {
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    });
+  </script>
+</body></html>

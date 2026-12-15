@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ms"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OTKru - Slip Tuntutan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#adc6ff",
+          "on-tertiary-fixed": "#311400",
+          "on-secondary-fixed": "#002109",
+          "surface-container-high": "#222a3d",
+          "outline": "#8c909f",
+          "on-tertiary-fixed-variant": "#723600",
+          "inverse-on-surface": "#283044",
+          "on-error": "#690005",
+          "secondary-fixed": "#6bff8f",
+          "tertiary": "#ffb786",
+          "surface-variant": "#2d3449",
+          "tertiary-fixed-dim": "#ffb786",
+          "on-primary-fixed": "#001a42",
+          "on-surface": "#dae2fd",
+          "on-tertiary": "#502400",
+          "on-primary-fixed-variant": "#004395",
+          "on-error-container": "#ffdad6",
+          "on-surface-variant": "#c2c6d6",
+          "on-secondary": "#003915",
+          "surface-dim": "#0b1326",
+          "error-container": "#93000a",
+          "on-secondary-container": "#004119",
+          "surface-container-lowest": "#060e20",
+          "surface-tint": "#adc6ff",
+          "outline-variant": "#424754",
+          "error": "#ffb4ab",
+          "primary-container": "#4d8eff",
+          "primary": "#adc6ff",
+          "surface-container-low": "#131b2e",
+          "primary-fixed": "#d8e2ff",
+          "secondary-fixed-dim": "#4ae176",
+          "secondary": "#4ae176",
+          "surface-container-highest": "#2d3449",
+          "background": "#0b1326",
+          "secondary-container": "#00b954",
+          "tertiary-fixed": "#ffdcc6",
+          "surface-bright": "#31394d",
+          "on-primary-container": "#00285d",
+          "on-primary": "#002e6a",
+          "surface": "#0b1326",
+          "inverse-surface": "#dae2fd",
+          "on-background": "#dae2fd",
+          "inverse-primary": "#005ac2",
+          "on-secondary-fixed-variant": "#005321",
+          "surface-container": "#171f33",
+          "tertiary-container": "#df7412",
+          "on-tertiary-container": "#461f00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "gutter": "0.75rem",
+          "space-sm": "0.5rem",
+          "space-md": "1rem",
+          "space-xs": "0.25rem",
+          "space-xl": "2rem",
+          "margin": "1rem"
+        },
+        "fontFamily": {
+          "body-md": [
+            "Inter"
+          ],
+          "body-lg": [
+            "Inter"
+          ],
+          "headline-md": [
+            "Inter"
+          ],
+          "display-lg": [
+            "Inter"
+          ],
+          "headline-lg": [
+            "Inter"
+          ],
+          "label-md": [
+            "Inter"
+          ],
+          "label-sm": [
+            "Inter"
+          ],
+          "display-lg-mobile": [
+            "Inter"
+          ],
+          "label-lg": [
+            "Inter"
+          ],
+          "body-sm": [
+            "Inter"
+          ],
+          "headline-sm": [
+            "Inter"
+          ]
+        },
+        "fontSize": {
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "display-lg-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col justify-between antialiased">
+<!-- TopAppBar (Minimal, No Border) -->
+<header class="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-sm">
+<div class="flex justify-between items-center w-full px-4 h-16 max-w-md mx-auto">
+<button aria-label="Kembali" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high active:scale-95 transition-all duration-150" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">OTKru</span>
+<div class="w-11 h-11"></div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-2 pb-6 flex flex-col justify-center">
+<!-- Status Header -->
+<div class="flex flex-col items-center text-center mb-6">
+<div class="w-16 h-16 rounded-full bg-secondary/20 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/20 text-secondary font-label-md text-label-md">
+        Siap Direkod
+      </span>
+</div>
+<!-- Official Receipt / Claim Slip Card -->
+<section aria-label="Slip Tuntutan Rasmi" class="bg-surface-container border border-outline-variant rounded-xl p-5 shadow-sm">
+<!-- Event Details -->
+<div class="space-y-3 pb-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Nama Event</p>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Konsert Akhir Tahun KLCC</h1>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Tempoh</p>
+<p class="font-body-md text-body-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-base">schedule</span>
+<span>14 Dis (2:00 PTG) – 15 Dis (2:30 PGI)</span>
+</p>
+</div>
+</div>
+<!-- Dotted Divider -->
+<div class="border-t border-dashed border-outline-variant my-2"></div>
+<!-- Wage Breakdown -->
+<div class="space-y-3 py-4">
+<div class="flex justify-between items-baseline gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Bayaran Asas (8 jam)</span>
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">RM 120.00</span>
+</div>
+<div class="flex justify-between items-baseline gap-4">
+<span class="font-body-md text-body-md text-on-surface-variant">Kerja Lebih Masa / OT (4.5 jam × RM 20)</span>
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums whitespace-nowrap">RM 90.00</span>
+</div>
+</div>
+<!-- Solid Divider -->
+<div class="border-t border-outline-variant my-2"></div>
+<!-- Total Claim -->
+<div class="pt-3 flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">Jumlah Tuntutan</span>
+<span class="font-display-lg-mobile text-display-lg-mobile text-on-surface tabular-nums">RM 210.00</span>
+</div>
+</section>
+<!-- Subtle Reference Note -->
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-4">
+      Disimpan secara automatik ke dalam rekod syif anda.
+    </p>
+</main>
+<!-- Bottom Action Area (One-Handed Reachability) -->
+<footer class="w-full max-w-md mx-auto px-4 pb-8 pt-2 space-y-3">
+<button class="w-full h-12 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-all duration-150 shadow-sm" id="shareBtn" type="button">
+<span class="material-symbols-outlined text-xl">share</span>
+<span>Share ke WhatsApp</span>
+</button>
+<button class="w-full h-11 rounded-lg bg-surface-container border border-outline-variant text-on-surface font-label-lg text-label-lg flex items-center justify-center active:scale-95 transition-all duration-150 hover:bg-surface-container-high" id="homeBtn" type="button">
+<span>Kembali ke Utama</span>
+</button>
+</footer>
+<!-- Toast Notification for Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-lg font-body-sm text-body-sm shadow-md opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap" id="toast">
+    Menyediakan slip untuk WhatsApp...
+  </div>
+<script>
+    const shareBtn = document.getElementById('shareBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const toast = document.getElementById('toast');
+
+    shareBtn.addEventListener('click', () => {
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    });
+
+    homeBtn.addEventListener('click', () => {
+      // Simulates returning to Utama
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body></html>

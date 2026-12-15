@@ -1,0 +1,211 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidNumber(val, min, max) {
+      return (val is int || val is float) && val >= min && val <= max;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'defaultBasePay',
+          'defaultNormalHours',
+          'defaultOtRate',
+          'crewName',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'defaultBasePay',
+          'defaultNormalHours',
+          'defaultOtRate',
+          'crewName',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 200
+        && isValidNumber(data.defaultBasePay, 0, 100000)
+        && isValidNumber(data.defaultNormalHours, 1, 24)
+        && isValidNumber(data.defaultOtRate, 0, 10000)
+        && data.crewName is string
+        && data.crewName.size() <= 100
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidShiftRecord(data, userId, shiftId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'eventName',
+          'status',
+          'mode',
+          'startTimeMs',
+          'endTimeMs',
+          'basePay',
+          'normalHoursLimit',
+          'otRate',
+          'totalHours',
+          'otHours',
+          'otPay',
+          'totalPay',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'eventName',
+          'status',
+          'mode',
+          'startTimeMs',
+          'endTimeMs',
+          'basePay',
+          'normalHoursLimit',
+          'otRate',
+          'totalHours',
+          'otHours',
+          'otPay',
+          'totalPay',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id == shiftId
+        && isValidId(data.id)
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && isValidId(data.ownerId)
+        && data.eventName is string
+        && data.eventName.size() >= 1
+        && data.eventName.size() <= 160
+        && data.status in ['active', 'completed']
+        && data.mode in ['live', 'manual']
+        && (data.startTimeMs is int || data.startTimeMs is float)
+        && data.startTimeMs > 0
+        && (data.endTimeMs is int || data.endTimeMs is float)
+        && (
+          (data.status == 'active' && data.endTimeMs == 0)
+          || (data.status == 'completed' && data.endTimeMs > data.startTimeMs)
+        )
+        && isValidNumber(data.basePay, 0, 100000)
+        && isValidNumber(data.normalHoursLimit, 1, 24)
+        && isValidNumber(data.otRate, 0, 10000)
+        && isValidNumber(data.totalHours, 0, 744)
+        && isValidNumber(data.otHours, 0, 744)
+        && isValidNumber(data.otPay, 0, 1000000)
+        && isValidNumber(data.totalPay, 0, 1000000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'defaultBasePay',
+          'defaultNormalHours',
+          'defaultOtRate',
+          'crewName',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /shifts/{shiftId} {
+        allow get: if isValidId(userId) && isValidId(shiftId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(shiftId)
+          && isOwner(userId)
+          && isValidShiftRecord(incoming(), userId, shiftId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow update: if isValidId(userId)
+          && isValidId(shiftId)
+          && isOwner(userId)
+          && isValidShiftRecord(incoming(), userId, shiftId)
+          && existing().status == 'active'
+          && incoming().createdAt == existing().createdAt
+          && incoming().ownerId == existing().ownerId
+          && incoming().id == existing().id
+          && incoming().mode == existing().mode
+          && (
+            (incoming().status == 'completed'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'status',
+                'endTimeMs',
+                'totalHours',
+                'otHours',
+                'otPay',
+                'totalPay',
+                'updatedAt'
+              ]))
+            || (incoming().status == 'active'
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'eventName',
+                'startTimeMs',
+                'basePay',
+                'normalHoursLimit',
+                'otRate',
+                'updatedAt'
+              ]))
+          )
+          && exists(/databases/$(database)/documents/users/$(userId));
+        allow delete: if isValidId(userId) && isValidId(shiftId) && isOwner(userId);
+      }
+    }
+  }
+}

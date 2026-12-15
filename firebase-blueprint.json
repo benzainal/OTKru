@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Crew member profile and default shift rate preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Google account display name."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Verified email address."
+        },
+        "defaultBasePay": {
+          "type": "number",
+          "description": "Default base pay in RM."
+        },
+        "defaultNormalHours": {
+          "type": "number",
+          "description": "Default normal shift hour limit (8, 10, or 12)."
+        },
+        "defaultOtRate": {
+          "type": "number",
+          "description": "Default hourly overtime rate in RM."
+        },
+        "crewName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Crew name printed on WhatsApp claim slips."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "defaultBasePay",
+        "defaultNormalHours",
+        "defaultOtRate",
+        "crewName",
+        "updatedAt"
+      ]
+    },
+    "ShiftRecord": {
+      "title": "ShiftRecord",
+      "description": "Active or completed event shift and overtime claim record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique shift document identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the shift owner."
+        },
+        "eventName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Name of the event or job."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"],
+          "description": "Current shift lifecycle status."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["live", "manual"],
+          "description": "Whether the shift was clocked live or entered manually."
+        },
+        "startTimeMs": {
+          "type": "number",
+          "description": "Shift start epoch time in milliseconds."
+        },
+        "endTimeMs": {
+          "type": "number",
+          "description": "Shift end epoch time in milliseconds (0 while active)."
+        },
+        "basePay": {
+          "type": "number",
+          "description": "Base shift pay in RM."
+        },
+        "normalHoursLimit": {
+          "type": "number",
+          "description": "Normal hours threshold before OT applies."
+        },
+        "otRate": {
+          "type": "number",
+          "description": "Overtime hourly rate in RM."
+        },
+        "totalHours": {
+          "type": "number",
+          "description": "Total hours worked."
+        },
+        "otHours": {
+          "type": "number",
+          "description": "Overtime hours worked beyond normalHoursLimit."
+        },
+        "otPay": {
+          "type": "number",
+          "description": "Total overtime pay in RM."
+        },
+        "totalPay": {
+          "type": "number",
+          "description": "Total claimable amount in RM."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when record was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "eventName",
+        "status",
+        "mode",
+        "startTimeMs",
+        "endTimeMs",
+        "basePay",
+        "normalHoursLimit",
+        "otRate",
+        "totalHours",
+        "otHours",
+        "otPay",
+        "totalPay",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and default OTKru rate settings."
+    },
+    "/users/{userId}/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftRecord" },
+      "description": "Subcollection of active and completed event shift records belonging to the user."
+    }
+  }
+}
